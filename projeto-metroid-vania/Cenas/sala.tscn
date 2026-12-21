@@ -2,18 +2,13 @@
 
 [ext_resource type="Script" path="res://Cenas/sala.gd" id="1"]
 [ext_resource type="Script" path="res://Cenas/cenario.gd" id="2"]
-[ext_resource type="Texture2D" path="res://Cenas/sprites/Lyra/atlas_00.png" id="3"]
-[ext_resource type="Texture2D" path="res://Cenas/sprites/Inimigos/Guardas/walk.png" id="4"]
-[ext_resource type="Script" path="res://Cenas/character_body_2d.gd" id="5"]
-
+[ext_resource type="PackedScene" path="res://Cenas/Atores/Lyra.tscn" id="Lyra"]
+[ext_resource type="PackedScene" path="res://Cenas/Atores/Guarda.tscn" id="Guarda"]
 [sub_resource type="RectangleShape2D" id="floor"]
 size = Vector2(1152, 88)
 
 [sub_resource type="RectangleShape2D" id="step"]
 size = Vector2(232, 32)
-
-[sub_resource type="RectangleShape2D" id="body"]
-size = Vector2(38, 78)
 
 [node name="Sala" type="Node2D"]
 script = ExtResource("1")
@@ -37,53 +32,7 @@ position = Vector2(964, 446)
 shape = SubResource("step")
 one_way_collision = true
 
-[node name="Lyra" type="CharacterBody2D" parent="."]
-position = Vector2(188, 430)
-script = ExtResource("5")
-
-[node name="Forma" type="CollisionShape2D" parent="Lyra"]
-position = Vector2(0, -39)
-shape = SubResource("body")
-
-[node name="Sprite" type="Sprite2D" parent="Lyra"]
-position = Vector2(0, -46)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("3")
-hframes = 8
-vframes = 2
-
-[node name="Guarda" type="Area2D" parent="."]
-position = Vector2(760, 560)
-
-[node name="Forma" type="CollisionShape2D" parent="Guarda"]
-position = Vector2(0, -48)
-shape = SubResource("body")
-scale = Vector2(1.2, 1.23)
-
-[node name="Sprite" type="Sprite2D" parent="Guarda"]
-position = Vector2(0, -46)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("4")
-hframes = 4
-vframes = 2
-flip_h = true
-
-[node name="Objetivo" type="Label" parent="."]
-offset_top = 22.0
-offset_right = 1152.0
-offset_bottom = 60.0
-theme_override_colors/font_color = Color(1, 0.89, 0.73, 1)
-theme_override_colors/font_shadow_color = Color(0.05,0.04,0.1,1)
-theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 23
-text = "Pule sobre o guarda"
-horizontal_alignment = 1
-
-[node name="Controles" type="Label" parent="."]
-offset_top = 602.0
-offset_right = 1152.0
-offset_bottom = 642.0
-theme_override_colors/font_color = Color(0.82, 0.78, 0.93, 1)
-theme_override_font_sizes/font_size = 18
-text = "SETAS   mover          ESPAÇO   pular          R   reiniciar"
-horizontal_alignment = 1
+[node name="Guarda" parent="." instance=ExtResource("Guarda")]
+position = Vector2(760,560)
+[node name="Lyra" parent="." instance=ExtResource("Lyra")]
+position = Vector2(188,430)
