@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bparubtm1y3ot"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n2x6i"]
+radius = 15.0
+height = 70.0
+
+[node name="Game" type="Node2D" unique_id=417120368]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=795199473]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=580118451]
+position = Vector2(567, 293)
+shape = SubResource("CapsuleShape2D_n2x6i")
+debug_color = Color(0, 0.025059052, 0.70196074, 0.41960785)
