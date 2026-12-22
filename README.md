@@ -1,3 +1,33 @@
+# Lyra • Prisão da Umbraterra
+
+A cena principal `Cenas/Prisao/prisao.tscn` carrega três áreas contínuas. Use F5 na pasta `projeto-metroid-vania`. A Sala da Lua permanece em `Cenas/sala.tscn` e pode ser aberta com F6.
+
+- A/D ou setas para andar, Espaço para saltar, J para atacar, K para rolar, E para interagir, L para alternar de arma após abrir o arsenal.
+- M ou Tab abre a planta do nível com a posição da Lyra. P pausa e R retorna ao último ponto. Depois de concluir a área, R inicia uma partida nova.
+- O progresso da prisão fica em `user://fosso.cfg`, separado do progresso da Sala da Lua. A entrada em outra área e os descansos registram o ponto de retorno.
+
+## Percurso
+
+1. No fosso, avance pela direita e salte até a cabine central. Se cair, chame a cabine com E sob as correntes. O elevador é a única saída da primeira área.
+2. Nas galerias, a grade final fica junto ao elevador. Siga para a direita. Os patamares mais altos levam ao armazém e ao carcereiro com a chave. O posto de guarda contém o martelo que rompe a rocha na galeria inferior. A porta no patamar intermediário leva aos aposentos.
+3. Nos aposentos, suba do dormitório até a biblioteca, examine a estante oeste e busque a relíquia do comandante. A capela recupera vida. Pelo depósito há um atalho para a cozinha. Volte à grade com a chave para concluir.
+
+## Manutenção
+
+`planta.gd` define dimensões, limites dos patamares, legendas e pontos de patrulha. `arte.gd` combina recortes internos dos atlas com rocha procedural. `painel.gd` desenha o mapa e o HUD. `prisao.gd` organiza encontros, itens, viagens e salvamento. As três áreas compartilham o controlador e são carregadas uma por vez.
+
+Os atlas, o terreno, a paralaxe e os objetos de `assets/` vieram de [Imaginisk/Lyria-Metroidvania](https://github.com/Imaginisk/Lyria-Metroidvania/tree/069b175/assets). O fundo complementar `arcadas.png` foi gerado para esta versão. Os sprites dos atores permanecem em `Cenas/sprites`.
+
+Depois da importação, execute na pasta do projeto com dados isolados.
+
+```sh
+LYRA_TEST=1 XDG_DATA_HOME="$(mktemp -d)" timeout 30 godot --headless --fixed-fps 60 --script Testes/fosso.gd
+```
+
+O teste usa comandos de movimento para os primeiros saltos e posiciona Lyra em pontos específicos para verificar os demais eventos. A derrota do chefe é simulada com dano direto.
+
+---
+
 # Lyra • Sala da Lua
 
 Abra `projeto-metroid-vania/project.godot` e pressione F5. Espaço inicia ou retoma o último checkpoint. Os dados ficam em `user://lua.cfg` e dependem do armazenamento local do navegador na Web.

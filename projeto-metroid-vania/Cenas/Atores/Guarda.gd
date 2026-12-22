@@ -3,6 +3,7 @@ extends "res://Cenas/Atores/ator.gd"
 @export var limites := Vector2(330,820)
 @export var alcance := 290.0
 var alvo: CharacterBody2D
+var chefe := false
 var alerta := false
 var espera := 0.0
 
@@ -20,7 +21,7 @@ func _physics_process(dt: float) -> void:
 	var distancia := alvo.position-position if alvo else Vector2.INF
 	if alvo and absf(distancia.x)<36 and distancia.y <= -64 and distancia.y >= -103 and alvo.velocity.y>0:
 		invulneravel = 0
-		dano(vida,1)
+		dano(1 if chefe else vida,1)
 		alvo.velocity.y = -380
 		return
 	if alvo and absf(distancia.x)<33 and absf(distancia.y)<62 and estado != "hurt":

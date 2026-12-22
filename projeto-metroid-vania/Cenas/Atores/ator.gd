@@ -5,6 +5,7 @@ signal impacto(ponto: Vector2)
 @export var vida_max: int = 3
 @onready var vida := vida_max
 @onready var sprite: AnimatedSprite2D = $Sprite
+var largura_sala := 1152.0
 var lado := 1
 var invulneravel := 0.0
 var trava := 0.0
@@ -53,4 +54,4 @@ func atualizar(dt: float) -> void:
 
 func mover() -> void:
 	move_and_slide()
-	position.x = clampf(position.x, 32, 1120)
+	position.x = clampf(position.x, 32, largura_sala - 32)

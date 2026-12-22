@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Projeto MetroidVania"
-run/main_scene="res://Cenas/sala.tscn"
+run/main_scene="res://Cenas/Prisao/prisao.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -60,3 +60,4 @@ pausa={"deadzone":0.4,"events":[Object(InputEventKey,"keycode":4194305),Object(I
 reiniciar={"deadzone":0.4,"events":[Object(InputEventKey,"keycode":82),Object(InputEventJoypadButton,"button_index":4)]}
 arma={"deadzone":0.4,"events":[Object(InputEventKey,"keycode":76),Object(InputEventJoypadButton,"button_index":10)]}
 opcoes={"deadzone":0.4,"events":[Object(InputEventKey,"keycode":79),Object(InputEventJoypadButton,"button_index":9)]}
+mapa={"deadzone":0.4,"events":[Object(InputEventKey,"keycode":77),Object(InputEventKey,"keycode":4194306),Object(InputEventJoypadButton,"button_index":5)]}
