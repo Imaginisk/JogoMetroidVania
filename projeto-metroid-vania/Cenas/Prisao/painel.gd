@@ -46,15 +46,23 @@ func _draw() -> void:
 		draw_circle(onde,10,Color("172333"))
 		draw_circle(onde,6,OURO)
 		frase("U M B R A T E R R A     /     "+titulo,576,36,21,OURO)
+		frase(jogo.guia,576,595,15,OURO)
 		frase("Ponto dourado  •  Lyra       Pontilhado  •  Passagens       M  /  voltar",576,625,16,OURO)
 		return
-	draw_rect(Rect2(0,0,1152,66),Color("070b17b0"))
+	for i in 32:
+		draw_rect(Rect2(0,i*3,1152,3),Color(0.015,0.025,0.06,0.69*pow(1-i/32.0,2)))
+		draw_rect(Rect2(0,645-i*3,1152,3),Color(0.015,0.025,0.06,0.55*pow(1-i/32.0,2)))
 	for i in l.vida_max:
 		var c := Vector2(42+i*28,33)
 		var pts := PackedVector2Array([c+Vector2.UP*12,c+Vector2.RIGHT*9,c+Vector2.DOWN*12,c+Vector2.LEFT*9])
-		draw_colored_polygon(pts,Color("e78788") if i<l.vida else Color("3e3447"))
+		draw_colored_polygon(pts,Color("bdf6ef") if i<l.vida else Color("3e3447"))
 		draw_polyline(pts+PackedVector2Array([pts[0]]),OURO,1.5)
-	frase(titulo,576,41,21,OURO)
+	if jogo.titulo>0 and not jogo.viajando:
+		var tinta := Color(0.96,0.95,0.86,minf(jogo.titulo,1))
+		frase(PL.TITULOS[s].to_upper(),576,61,23,tinta)
+		for d in [-1,1]:
+			draw_line(Vector2(576+9*d,76),Vector2(576+108*d,76),tinta)
+		draw_circle(Vector2(576,76),3,tinta)
 	frase("M   Mapa     /     P   Pausa",1015,39,16)
 	if not jogo.viajando:
 		for chave in jogo.local_itens:
@@ -65,14 +73,17 @@ func _draw() -> void:
 				else:
 					draw_circle(ponto,5,Color("111923"))
 					draw_circle(ponto,3,OURO)
-	if jogo.guia != "":
-		frase(jogo.guia,576,99,17)
+	if jogo.guia.begins_with("Carcereiro"):
+		frase(jogo.guia,576,106,18,OURO)
 	var msg: String = jogo.aviso if jogo.tempo>0 else jogo.perto
 	if msg != "":
 		frase(msg,576,555,20,OURO)
-	draw_rect(Rect2(0,600,1152,48),Color("080c19ce"))
-	frase("A D   mover       Espaço   pular       J   atacar       K   rolar       E   interagir       R   retornar",576,630,16)
+	if s==0 and l.position.x<700 and not jogo.viajando:
+		frase("A D   Mover      •      Espaço   Saltar      •      K   Impulso no ar      •      E   Interagir",576,616,16)
 	if pausa or jogo.fim or l.vida==0:
 		draw_rect(Rect2(0,0,1152,648),Color("080d1ad9"))
 		frase("A prisão ficou para trás" if jogo.fim else ("A queda de Lyra" if l.vida==0 else "Pausa"),576,303,36,OURO)
 		frase("R   Jogar novamente" if jogo.fim else ("R   Voltar ao último ponto" if l.vida==0 else "P   Continuar"),576,369)
+		if pausa:
+			frase("J  Atacar     K  Rolar ou avançar no ar     L  Trocar arma     E  Interagir",576,418,17)
+			frase("R  Ponto de retorno      O  Som      M  Mapa",576,452,17,OURO)

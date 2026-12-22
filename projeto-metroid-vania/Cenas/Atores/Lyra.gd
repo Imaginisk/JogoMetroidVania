@@ -5,6 +5,11 @@ extends "res://Cenas/Atores/ator.gd"
 @export var aceleracao := 1900.0
 @export var tolerancia := 0.105
 @export var antecipacao := 0.135
+signal pulso(acao: String)
+@export var impulso_aereo := false
+@export var gravidade_extra := 0.0
+var disparou := false
+var voo := 0.0
 var coyote := 0.0
 var buffer := 0.0
 var recarga := 0.0
@@ -20,6 +25,21 @@ func _physics_process(dt: float) -> void:
 	atualizar(dt)
 	var eixo := Input.get_axis("esquerda","direita")
 	var chao := is_on_floor()
+	if chao:
+		disparou = false
+	elif gravidade_extra > 0:
+		velocity.y = minf(1300,velocity.y+gravidade_extra*dt)
+	if impulso_aereo and not chao and not disparou and trava<=0 and Input.is_action_just_pressed("rolar"):
+		disparou = true
+		voo = 0.16
+		pulso.emit("dash")
+	if voo>0 and trava<=0:
+		voo -= dt
+		animar("run")
+		velocity = Vector2(1010*lado,0)
+		mover()
+		velocity.x = velocidade*lado
+		return
 	coyote = tolerancia if chao else coyote - dt
 	buffer = antecipacao if Input.is_action_just_pressed("pular") else buffer - dt
 	recarga -= dt
@@ -34,15 +54,18 @@ func _physics_process(dt: float) -> void:
 			martelo = not martelo
 		if buffer > 0 and coyote > 0:
 			velocity.y = -impulso
+			pulso.emit("pulo")
 			coyote = 0
 			buffer = 0
 		if Input.is_action_just_pressed("rolar") and recarga <= 0 and chao:
 			sprite.speed_scale = 1
 			animar("roll",0.36)
+			pulso.emit("roll")
 			recarga = 0.87
 			invulneravel = maxf(invulneravel,0.33)
 		elif pedido > 0:
 			pedido = 0
+			pulso.emit("golpe")
 			animar("hammer" if martelo else "slash",0.67 if martelo else 0.45)
 
 			sprite.speed_scale = 1.0 if martelo or combo <= 0 else 1.25
@@ -63,7 +86,7 @@ func _physics_process(dt: float) -> void:
 			velocity.x = move_toward(velocity.x,eixo*(90 if agacha else velocidade),aceleracao*dt)
 	if trava > 0:
 		if estado == "roll":
-			velocity.x = lado*420
+			velocity.x = lado*velocidade*1.4
 		else:
 			velocity.x = move_toward(velocity.x,0,950*dt)
 			if estado in ["slash","hammer"] and sprite.frame in [3,4,5]:

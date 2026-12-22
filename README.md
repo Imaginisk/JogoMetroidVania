@@ -2,13 +2,17 @@
 
 A cena principal `Cenas/Prisao/prisao.tscn` carrega três áreas contínuas. Use F5 na pasta `projeto-metroid-vania`. A Sala da Lua permanece em `Cenas/sala.tscn` e pode ser aberta com F6.
 
-- A/D ou setas para andar, Espaço para saltar, J para atacar, K para rolar, E para interagir, L para alternar de arma após abrir o arsenal.
-- M ou Tab abre a planta do nível com a posição da Lyra. P pausa e R retorna ao último ponto. Depois de concluir a área, R inicia uma partida nova.
-- O progresso da prisão fica em `user://umbraterra_v2.cfg`, separado do progresso da Sala da Lua. A entrada em outra área e os descansos registram o ponto de retorno.
+- A/D ou setas para andar, Espaço para saltar, J para atacar, K para rolar no chão ou avançar uma vez por salto, E para interagir, L para alternar de arma após abrir o arsenal.
+- M ou Tab abre a planta do nível com a posição da Lyra. O liga ou desliga o áudio, P pausa e R retorna ao último ponto. Depois de concluir a área, R inicia uma partida nova.
+- O progresso da prisão fica em `user://umbraterra_v3.cfg`, separado do progresso da Sala da Lua. A entrada em outra área e os descansos registram o ponto de retorno.
+
+## Abismo
+
+O fosso mede 3000 × 1689, o complexo 6000 × 3378 e os aposentos 3750 × 2112. A câmera antecipa o movimento e permite olhar para baixo segurando S. A trilha e os efeitos em `assets/audio` foram sintetizados para o jogo. Na Web, clique no jogo para ativar o áudio. A versão anterior mantém seu próprio arquivo de progresso.
 
 ## Percurso
 
-1. No fosso, avance pela direita e salte até a cabine central. Se cair, chame a cabine com E sob as correntes. O elevador é a única saída da primeira área.
+1. No fosso, o selo na cela superior à esquerda abre um atalho entre o corredor e o armazém. Para prosseguir, avance pela direita e salte até a cabine central. Se cair, chame a cabine com E sob as correntes. O elevador é a única saída da primeira área.
 2. Nas galerias, a grade final fica junto ao elevador. Siga para a direita. Use E junto aos pontos dourados para atravessar as passagens. A última passagem à direita no corredor leva ao armazém e ao carcereiro com a chave. O posto de guarda contém o martelo que rompe a rocha na galeria inferior. A passagem para a guarita leva à entrada dos aposentos.
 3. Nos aposentos, suba do dormitório até a biblioteca, examine a passagem do duto e busque a relíquia do comandante. A capela recupera vida. Pelo depósito há um atalho para a cozinha. Volte à grade com a chave para concluir.
 
@@ -16,7 +20,7 @@ A cena principal `Cenas/Prisao/prisao.tscn` carrega três áreas contínuas. Use
 
 `planta.gd` define dimensões, limites dos patamares, legendas e pontos de patrulha. `arte.gd` combina a pintura de cada área com objetos dos atlas e partículas. `painel.gd` desenha o mapa e o HUD. `prisao.gd` organiza encontros, itens, viagens e salvamento. As três áreas compartilham o controlador e são carregadas uma por vez.
 
-Os atlas, o terreno, a paralaxe e os objetos de `assets/` vieram de [Imaginisk/Lyria-Metroidvania](https://github.com/Imaginisk/Lyria-Metroidvania/tree/069b175/assets). As três pinturas contínuas em `assets/backgrounds` (fosso, galerias e quartos) foram geradas para acompanhar a composição dos mapas de referência. Os pisos e os limites físicos ficam em coordenadas de mundo na planta. Os sprites dos atores permanecem em `Cenas/sprites`.
+Os atlas, o terreno, a paralaxe e os objetos de `assets/` vieram de [Imaginisk/Lyria-Metroidvania](https://github.com/Imaginisk/Lyria-Metroidvania/tree/069b175/assets). As três pinturas contínuas em `assets/abismo` (fosso, galerias e quartos) foram geradas para acompanhar a composição dos mapas de referência. Os pisos e os limites físicos ficam em coordenadas de mundo na planta. Os sprites dos atores permanecem em `Cenas/sprites`.
 
 Depois da importação, execute na pasta do projeto com dados isolados.
 
