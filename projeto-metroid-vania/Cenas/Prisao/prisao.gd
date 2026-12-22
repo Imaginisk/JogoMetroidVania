@@ -4,13 +4,13 @@ const PL = preload("planta.gd")
 const ART = preload("arte.gd")
 const HUD = preload("painel.gd")
 const GUARDA = preload("res://Cenas/Atores/Guarda.tscn")
-const SAVE := "user://fosso.cfg"
+const SAVE := "user://umbraterra_v2.cfg"
 @onready var lyra := $Lyra
 var sala := 0
 var local: Node2D
 var camera := Camera2D.new()
 var hud := HUD.new()
-var fundo := Sprite2D.new()
+var rotas := {}
 var caixa: Sprite2D
 var cabine: Sprite2D
 var chefe: CharacterBody2D
@@ -22,7 +22,7 @@ var perto := ""
 var tempo := 0.0
 var viajando := false
 var fim := false
-var ponto := Vector2(232,960)
+var ponto := PL.INICIO
 var ativo := ""
 var retorno := 0
 
@@ -30,7 +30,7 @@ func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
 	lyra.process_mode = PROCESS_MODE_PAUSABLE
 	lyra.add_child(camera)
-	camera.position = Vector2(0,-100)
+	camera.position = Vector2(0,-52)
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = 8
 	camera.limit_left = 0
@@ -39,9 +39,7 @@ func _ready() -> void:
 	add_child(camada)
 	camada.add_child(hud)
 	hud.jogo = self
-	add_child(fundo)
-	fundo.z_index = -8
-	fundo.centered = false
+	camera.zoom = Vector2.ONE * 0.85
 	lyra.z_index = 3
 	lyra.impacto.connect(faisca)
 	lyra.morreu.connect(func(): get_tree().paused = true)
@@ -111,9 +109,8 @@ func entrar(id: int,pos: Vector2) -> void:
 	local.sala = sala
 	local.process_mode = PROCESS_MODE_PAUSABLE
 	add_child(local)
-	fundo.texture = preload("res://assets/backgrounds/underdark_parallax.png") if sala==1 else preload("res://assets/backgrounds/arcadas.png")
-	fundo.modulate = [Color("8699b0"),Color("e5ebf2"),Color("d194b0")][sala]
-	fundo.scale = Vector2.ONE*maxf(1.3,1420.0/fundo.texture.get_width())
+	lyra.impulso = 680.0 if sala==0 else 500.0
+	camera.force_update_scroll()
 	var chao := StaticBody2D.new()
 	local.add_child(chao)
 	for p in PL.PISOS[sala]:
@@ -121,10 +118,21 @@ func entrar(id: int,pos: Vector2) -> void:
 		forma.shape = RectangleShape2D.new()
 		forma.shape.size = Vector2(p[2],26)
 		forma.position = Vector2(p[0]+p[2]*0.5,p[1]+13)
-		forma.one_way_collision = p != PL.PISOS[sala][0]
+		forma.one_way_collision = sala==0
 		chao.add_child(forma)
+		if sala>0:
+			for lado in [0,1]:
+				var parede := CollisionShape2D.new()
+				parede.shape = RectangleShape2D.new()
+				parede.shape.size = Vector2(22,p[3])
+				parede.position = Vector2(p[0]+(p[2]+22)*lado-11,p[1]-p[3]*0.5)
+				chao.add_child(parede)
+			var teto := CollisionShape2D.new()
+			teto.shape = forma.shape
+			teto.position = forma.position - Vector2(0,p[3]+26)
+			chao.add_child(teto)
 	for p in PL.GUARDAS[sala]:
-		var boss: bool = sala==1 and p[0]==4220
+		var boss: bool = sala==1 and p[0]==3450
 		if boss and flags.has("chave"):
 			continue
 		var g := GUARDA.instantiate()
@@ -144,23 +152,28 @@ func entrar(id: int,pos: Vector2) -> void:
 	local_itens.clear()
 	tempo = 0.0
 	if sala==0:
-		cabine = objeto(ART.ELEV,Rect2(378,6,278,371),1100,960,197)
-		local_itens = {"Usar elevador":Vector2(1100,960),"Chamar elevador":Vector2(1100,1630),"Descansar":Vector2(1350,1630),"Ouvir o prisioneiro":Vector2(765,960)}
+		cabine = objeto(ART.ELEV,Rect2(378,6,278,371),1104,728,165)
+		local_itens = {"Usar elevador":PL.CABINE,"Chamar elevador":Vector2(1104,1040),"Ouvir o prisioneiro":Vector2(670,709),"Examinar túnel":Vector2(1850,708)}
 	elif sala==1:
-		local_itens = {"Voltar às celas":Vector2(167,840),"Abrir saída":Vector2(504,840),"Entrar nos aposentos":Vector2(3170,844),"Descansar":Vector2(4220,1080)}
+		local_itens = {"Voltar às celas":Vector2(640,1139),"Abrir saída":Vector2(141,307),"Entrar nos aposentos":Vector2(3390,1162),"Descansar":Vector2(3360,1717)}
 		if not flags.has("arma"):
-			objeto(ART.POSTO,Rect2(1048,799,212,184),2170,1080,90)
-			local_itens["Abrir arsenal"] = Vector2(2170,1080)
+			objeto(ART.POSTO,Rect2(1048,799,212,184),1800,1714,90)
+			local_itens["Abrir arsenal"] = Vector2(1800,1714)
 		if not flags.has("segredo"):
-			caixa = objeto(ART.ROCHA,Rect2(1161,745,195,170),4490,1320,164)
-			local_itens["Romper a rocha"] = Vector2(4490,1320)
+			caixa = objeto(ART.ROCHA,Rect2(1161,745,195,170),3560,2149,164)
+			local_itens["Romper a rocha"] = Vector2(3560,2149)
 	else:
-		local_itens = {"Examinar estante":Vector2(1840,390),"Voltar pelo duto":Vector2(745,390),"Voltar às galerias":Vector2(140,864),"Ler o arquivo":Vector2(2220,390),"Descansar":Vector2(3350,864),"Atalho para a cozinha":Vector2(3550,1350)}
-		objeto(ART.FERRO,Rect2(938,9,193,269),3550,1350,130)
+		local_itens = {"Voltar às galerias":Vector2(145,923),"Ler o arquivo":Vector2(1430,430),"Descansar":Vector2(2200,923),"Atalho para a cozinha":Vector2(2020,1280)}
 		if not flags.has("reliquia"):
-			objeto(ART.POSTO,Rect2(1048,799,212,184),3620,390,98)
-			local_itens["Abrir baú"] = Vector2(3620,390)
+			local_itens["Abrir baú"] = Vector2(2380,430)
+	rotas.clear()
+	for r in PL.ROTAS[sala]:
+		local_itens[r[0]] = r[1]
+		local_itens[r[2]] = r[3]
+		rotas[r[0]] = r[3]
+		rotas[r[2]] = r[1]
 	salvar(pos)
+	camera.reset_smoothing()
 
 func chave() -> void:
 	flags.chave = true
@@ -176,31 +189,43 @@ func subir(baixo: bool) -> void:
 	lyra.set_physics_process(false)
 	lyra.animar("idle")
 	if baixo:
-		cabine.position.y = 1630
+		cabine.position.y = 1040
 	lyra.position = cabine.position
 	var t := create_tween()
 	t.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	t.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	t.tween_property(cabine,"position:y",200.0,3.0)
-	t.parallel().tween_property(lyra,"position:y",200.0,3.0)
+	t.tween_property(cabine,"position:y",162.0,2.6)
+	t.parallel().tween_property(lyra,"position:y",162.0,2.6)
 	await t.finished
-	entrar(1,Vector2(167,840))
+	entrar(1,Vector2(215,1139))
 
 func usar() -> void:
+	if rotas.has(ativo):
+		var alvo: Vector2 = rotas[ativo]
+		lyra.velocity = Vector2.ZERO
+		if alvo.x == local_itens[ativo].x and alvo.x in [215.0,1520.0,3165.0,708.0,1595.0]:
+			viajando = true
+			lyra.set_physics_process(false)
+			lyra.animar("idle")
+			lyra.position = local_itens[ativo]
+			await create_tween().tween_property(lyra,"position",alvo,0.85).finished
+			lyra.set_physics_process(true)
+			viajando = false
+		else:
+			lyra.position = alvo
+			camera.reset_smoothing()
+		if ativo=="Examinar passagem":
+			lyra.vida = lyra.vida_max
+			informar("Passagem secreta  •  Vida recuperada")
+		return
 	match ativo:
 		"Usar elevador","Chamar elevador": subir(ativo=="Chamar elevador")
-		"Voltar às celas": entrar(0,Vector2(1100,960))
-		"Entrar nos aposentos": entrar(2,Vector2(140,864))
-		"Voltar às galerias": entrar(1,Vector2(3170,844))
-		"Atalho para a cozinha": entrar(1,Vector2(4470,1080))
+		"Voltar às celas": entrar(0,PL.CABINE)
+		"Entrar nos aposentos": entrar(2,Vector2(145,923))
+		"Voltar às galerias": entrar(1,Vector2(3390,1162))
+		"Atalho para a cozinha": entrar(1,Vector2(2900,1717))
 		"Ouvir o prisioneiro": informar("A cabine sobe sem chave. A última grade obedece ao carcereiro.")
-		"Examinar estante","Voltar pelo duto":
-			lyra.position = Vector2(875 if ativo=="Examinar estante" else 1840,390)
-			lyra.velocity = Vector2.ZERO
-			camera.reset_smoothing()
-			if ativo=="Examinar estante":
-				informar("Duto secreto  •  A esfera restaura sua vida")
-				lyra.vida = lyra.vida_max
+		"Examinar túnel": informar("Desabamento. A única saída é a cabine.")
 		"Ler o arquivo": informar("A chave está no armazém. O comandante esconde uma relíquia a leste.")
 		"Descansar":
 			lyra.vida = lyra.vida_max
@@ -239,19 +264,20 @@ func usar() -> void:
 				informar("Trancada  •  Encontre o carcereiro no armazém")
 
 func _process(dt: float) -> void:
-	var limite := Vector2(PL.TAM[sala])-Vector2(1152,648)
-	var canto := (camera.get_screen_center_position()-Vector2(576,324)).clamp(Vector2.ZERO,limite)
-	fundo.position = canto-(fundo.texture.get_size()*fundo.scale-Vector2(1152,648))*canto/limite
+	if sala==0 and lyra.position.y>1150:
+		lyra.velocity = Vector2.ZERO
+		lyra.position = Vector2(1104,1040)
+		informar("E   •   Chamar elevador")
 	hud.queue_redraw()
 	if viajando:
-		guia = "Subindo para as galerias"
+		guia = "Subindo para as galerias" if sala==0 else "Em trânsito"
 		perto = ""
 		return
 	if Input.is_action_just_pressed("reiniciar"):
 		if fim:
 			flags.clear()
 			retorno = 0
-			ponto = Vector2(232,960)
+			ponto = PL.INICIO
 		fim = false
 		hud.mapa = false
 		hud.pausa = false
@@ -271,20 +297,20 @@ func _process(dt: float) -> void:
 		return
 	tempo -= dt
 	ativo = ""
-	var distancia := 110.0
+	var distancia := 99.0
 	for k in local_itens:
 		var d: float = lyra.position.distance_to(local_itens[k])
 		if d < distancia:
 			distancia = d
 			ativo = k
 	perto = "E   •   "+ativo if ativo else ""
-	guia = ["Encontre a cabine no centro do fosso","Procure o carcereiro no armazém superior","Explore a biblioteca e o quarto do comandante"][sala]
+	guia = ["Salte até a cabine central  •  Segure Espaço para saltar mais longe","Siga pelo corredor à direita para chegar ao armazém","Explore a biblioteca e o quarto do comandante"][sala]
 	if sala==1:
 		if flags.has("chave"):
-			guia = "Use a chave na grade à esquerda, junto ao elevador"
+			guia = "Volte ao corredor e suba à saída no lado esquerdo"
 		elif is_instance_valid(chefe) and chefe.position.distance_to(lyra.position)<580:
 			guia = "Carcereiro   /   %d de 7"%chefe.vida
-	if sala==0 and lyra.position.y>1510 and not ativo:
+	if sala==0 and lyra.position.y>993 and not ativo:
 		guia = "Chame a cabine sob as correntes no centro do poço"
 	if sala==2 and lyra.position.y<450:
 		guia = "Biblioteca  •  Há uma passagem atrás da estante oeste"

@@ -21,18 +21,32 @@ func _draw() -> void:
 	var l = jogo.lyra
 	var titulo: String = "%02d   /   "%(s+1)+PL.TITULOS[s]
 	if mapa:
-		draw_rect(Rect2(0,0,1152,648),ESCURO)
-		frase("U M B R A T E R R A     /     "+titulo,576,56,23,OURO)
-		var escala := minf(1010.0/PL.TAM[s].x,422.0/PL.TAM[s].y)
-		var pos := Vector2(576,311)-Vector2(PL.TAM[s])*escala/2
-		for p in PL.PISOS[s]:
-			var a := pos+Vector2(p[0],p[1])*escala
-			draw_line(a,a+Vector2(p[2]*escala,0),GELO,4)
+		draw_rect(Rect2(0,0,1152,648),Color("09101a"))
+		var escala := minf(1120.0/PL.TAM[s].x,530.0/PL.TAM[s].y)
+		var dimensoes := Vector2(PL.TAM[s])*escala
+		var pos := Vector2(576,322)-dimensoes/2
+		draw_texture_rect(jogo.ART.FUNDOS[s],Rect2(pos,dimensoes),false)
+		draw_rect(Rect2(pos,dimensoes),Color("536275"),false,1)
+		if s==0:
+			var elev := pos+PL.CABINE*escala
+			for i in [-1,1]:
+				draw_line(Vector2(elev.x+24*i,pos.y),Vector2(elev.x+24*i,pos.y+dimensoes.y),Color("151926"),3)
+			draw_texture_rect_region(jogo.ART.ELEV,Rect2(elev-Vector2(32,85),Vector2(64,85)),Rect2(378,6,278,371))
+		for rota in PL.ROTAS[s]:
+			var a: Vector2 = pos + rota[1]*escala - Vector2(0,12)
+			var b: Vector2 = pos + rota[3]*escala - Vector2(0,12)
+			var cor := Color("90ded5") if absf(a.x-b.x)<10 else OURO
+			draw_dashed_line(a,b,Color(cor,0.75),1.5,5)
+			for v in [a,b]:
+				draw_circle(v,4,ESCURO)
+				draw_circle(v,2.5,cor)
 		for n in PL.NOMES[s]:
-			frase(n[2],pos.x+n[0]*escala,pos.y+n[1]*escala,14)
-		draw_circle(pos+l.position*escala,7,OURO)
-		frase("Ponto dourado  •  Lyra          M  /  voltar",576,562,16,OURO)
-		frase("Fosso das celas    /    Elevador    /    Galerias    /    Aposentos",576,601,17)
+			frase(n[2],pos.x+n[0]*escala,pos.y+n[1]*escala,15)
+		var onde: Vector2 = pos+l.position*escala
+		draw_circle(onde,10,Color("172333"))
+		draw_circle(onde,6,OURO)
+		frase("U M B R A T E R R A     /     "+titulo,576,36,21,OURO)
+		frase("Ponto dourado  •  Lyra       Pontilhado  •  Passagens       M  /  voltar",576,625,16,OURO)
 		return
 	draw_rect(Rect2(0,0,1152,66),Color("070b17b0"))
 	for i in l.vida_max:
@@ -42,6 +56,15 @@ func _draw() -> void:
 		draw_polyline(pts+PackedVector2Array([pts[0]]),OURO,1.5)
 	frase(titulo,576,41,21,OURO)
 	frase("M   Mapa     /     P   Pausa",1015,39,16)
+	if not jogo.viajando:
+		for chave in jogo.local_itens:
+			var ponto: Vector2 = jogo.get_canvas_transform() * (jogo.local_itens[chave] - Vector2(0,104))
+			if ponto.y > 118 and ponto.y < 550:
+				if jogo.ativo == chave:
+					frase("[ E ]",ponto.x,ponto.y,16,OURO)
+				else:
+					draw_circle(ponto,5,Color("111923"))
+					draw_circle(ponto,3,OURO)
 	if jogo.guia != "":
 		frase(jogo.guia,576,99,17)
 	var msg: String = jogo.aviso if jogo.tempo>0 else jogo.perto

@@ -1,21 +1,36 @@
 extends RefCounted
 
-const TITULOS := ["Fosso das celas","Galerias da Umbraterra","Aposentos dos drows"]
-const TAM := [Vector2i(2200,1770),Vector2i(4840,1480),Vector2i(3750,1500)]
-# Abscissa, altura absoluta da superfície, comprimento. O piso inferior é sólido.
+const TITULOS := ["Fosso das celas","Complexo dos drows","Aposentos dos drows"]
+const TAM := [Vector2i(2000,1126),Vector2i(4000,2252),Vector2i(2500,1408)]
+const INICIO := Vector2(227,718)
+const CABINE := Vector2(1104,728)
+const APOIOS := [[936,1040,340]]
+# Piso em coordenadas do cenário. O quarto valor limita a altura livre dos interiores.
 const PISOS := [
-	[[0,1630,2200],[0,960,540],[650,960,230],[960,960,280],[1390,960,205],[1740,960,460],
-	[0,844,140],[227,726,165],[666,730,170],[476,606,122],[200,505,180],[626,488,184],[1380,730,200],[1640,612,155],[1680,844,215],[1890,604,204],[1570,488,200],
-	[600,1080,198],[310,1190,200],[615,1300,210],[310,1410,206],[600,1520,190],[1490,1080,204],[1780,1190,208],[1460,1300,218],[1800,1410,208],[1490,1520,195]],
-	[[0,1320,4840],[0,840,900],[1030,740,205],[1350,840,540],[2040,720,210],[2390,600,235],[2760,480,2080],
-	[900,960,194],[1150,1080,178],[845,1200,200],[1520,1200,214],[1800,1080,995],[2110,964,196],[2405,844,235],[2770,844,920],
-	[2990,1200,217],[3290,1080,226],[3600,960,190],[3920,1080,920],[4110,1200,212],[4270,960,184],[3980,840,184],[4280,720,196],[3970,600,188]],
-	[[0,1350,3750],[0,864,1490],[1630,864,2120],[550,390,555],[1360,986,205],[1650,1108,180],[1390,1230,200],
-	[850,744,194],[1150,624,205],[1440,504,180],[1730,390,2020],[2680,744,180],[2970,624,180],[2670,504,188],[2750,1230,200],[3000,1110,206],[2750,988,210]]
+	[[20,718,522],[586,709,166],[1016,728,176],[1550,707,166],[1760,708,186],
+	[706,501,166],[584,306,166],[1438,500,163],[1556,305,174],[700,917,158],[1446,917,160],[936,1040,340]],
+	[[60,307,318,248],[110,1139,2262,269],[2458,665,1478,346],[2610,1162,1275,282],[1265,1714,1190,370],[2750,1717,994,345],[114,2149,3620,206]],
+	[[55,923,2390,370],[810,430,1630,340],[634,1280,1495,307]]
 ]
+const GUARDAS := [[],[[950,1139],[1770,1139],[2100,1714],[3450,665]],[[508,923],[1250,1280]]]
 const NOMES := [
-	[[264,885,"Cela de Lyra"],[1090,878,"Elevador"],[1770,840,"Prisioneiros"],[1090,1550,"Fundo do poço"]],
-	[[510,777,"Corredor"],[2150,1010,"Posto de guarda"],[3280,788,"Aposentos"],[4360,1010,"Cozinha"],[3810,415,"Armazém"],[2060,1260,"Galeria subterrânea"]],
-	[[825,790,"Dormitório"],[2160,798,"Refeitório"],[3370,790,"Capela"],[2150,323,"Biblioteca"],[3320,320,"Comandante"],[1780,1290,"Arsenal"],[3140,1290,"Depósito"]]
+	[[265,794,"01  Cela de Lyra"],[647,250,"02  Prisioneiros"],[1104,492,"03  Elevador"],[1790,780,"Corredor"],[1104,1110,"Checkpoint"]],
+	[[218,371,"10  Saída"],[1270,800,"04  Corredor subterrâneo"],[3160,232,"05  Armazém do carcereiro"],[3230,809,"06  Aposentos"],[3230,1292,"07  Cozinha"],[1870,1250,"08  Posto de guarda"],[1940,1870,"09  Galeria subterrânea"]],
+	[[252,480,"Guarita"],[680,410,"Dormitório"],[1390,744,"Refeitório"],[2195,735,"Capela"],[1370,143,"Biblioteca"],[2180,135,"Comandante"],[1070,1367,"Arsenal"],[1860,1367,"Depósito"]]
 ]
-const GUARDAS := [[],[[710,840],[1660,840],[2520,1080],[3280,1320],[4220,480]],[[540,864],[2030,1350]]]
+# Passagens bidirecionais. Nome na origem, posição, nome no destino, posição.
+const ROTAS := [
+	[],
+	[["Descer ao túnel",Vector2(215,1139),"Subir ao corredor",Vector2(215,2149)],
+	["Subir à saída",Vector2(433,1139),"Descer ao corredor",Vector2(303,307)],
+	["Ir ao posto",Vector2(1280,1139),"Voltar ao corredor",Vector2(1380,1714)],
+	["Subir ao armazém",Vector2(2240,1139),"Voltar à patrulha",Vector2(2575,665)],
+	["Seguir para a guarita",Vector2(2010,1139),"Retornar à patrulha",Vector2(2705,1162)],
+	["Descer a escada",Vector2(1520,1714),"Subir ao posto",Vector2(1520,2149)],
+	["Descer à galeria",Vector2(3165,1717),"Subir à cozinha",Vector2(3165,2149)],
+	["Seguir à cozinha",Vector2(2350,1714),"Seguir ao arsenal",Vector2(2850,1717)]],
+	[["Descer ao arsenal",Vector2(708,923),"Subir ao dormitório",Vector2(708,1280)],
+	["Descer ao depósito",Vector2(1595,923),"Subir ao salão",Vector2(1595,1280)],
+	["Examinar passagem",Vector2(1000,923),"Voltar pelo duto",Vector2(1000,430)],
+	["Subir à biblioteca",Vector2(1820,923),"Voltar ao salão",Vector2(1820,430)]]
+]
