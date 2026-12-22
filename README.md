@@ -6,6 +6,16 @@ A cena principal `Cenas/Prisao/prisao.tscn` carrega três áreas contínuas. Use
 - M ou Tab abre a planta do nível com a posição da Lyra. O liga ou desliga o áudio, P pausa e R retorna ao último ponto. Depois de concluir a área, R inicia uma partida nova.
 - O progresso da prisão fica em `user://umbraterra_v3.cfg`, separado do progresso da Sala da Lua. A entrada em outra área e os descansos registram o ponto de retorno.
 
+## Teste do Fosso das Celas
+
+Abra `Cenas/Prisao/Fosso/teste.tscn` com F6 para jogar só a primeira sala. Pressione T durante a partida para mostrar ou ocultar os tiles. Nesse teste, o elevador retorna ao início após a subida e o progresso da campanha fica isolado. O jogo normal mantém a transição às galerias.
+
+Edite os 11 pisos em `Cenas/Prisao/Fosso/revestimento.tscn` com a paleta compartilhada `paleta.tres`. A cabine continua móvel e separada. As colisões são definidas na planta da prisão. Ao alterar um piso, confira sua largura e posição com o teste abaixo em Linux, após importar o projeto.
+
+```sh
+LYRA_TEST=1 XDG_DATA_HOME="$(mktemp -d)" timeout 30 godot --headless --fixed-fps 60 --script Testes/revestimento.gd
+```
+
 ## Abismo
 
 O fosso mede 3000 × 1689, o complexo 6000 × 3378 e os aposentos 3750 × 2112. A câmera antecipa o movimento e permite olhar para baixo segurando S. A trilha e os efeitos em `assets/audio` foram sintetizados para o jogo. Na Web, clique no jogo para ativar o áudio. A versão anterior mantém seu próprio arquivo de progresso.

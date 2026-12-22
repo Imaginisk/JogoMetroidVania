@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Cenas/Prisao/prisao.tscn" id="1"]
+
+[node name="TesteFosso" instance=ExtResource("1")]
+testar_fosso = true

@@ -1,0 +1,603 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://Cenas/Prisao/Fosso/acabamento.gd" id="1_1vo0m"]
+[ext_resource type="Texture2D" path="res://assets/terrain_blue.png" id="2_fefy8"]
+[ext_resource type="TileSet" path="res://Cenas/Prisao/Fosso/paleta.tres" id="3_38ref"]
+[ext_resource type="Texture2D" path="res://assets/atlas/wooden_structures.png" id="4_q3vld"]
+[ext_resource type="Texture2D" path="res://assets/atlas/drow_prison.png" id="5_rk45d"]
+[ext_resource type="Texture2D" path="res://assets/atlas/drow_architecture.png" id="6_vm0hg"]
+
+[node name="Revestimento" type="Node2D" unique_id=1793696075]
+texture_filter = 2
+script = ExtResource("1_1vo0m")
+
+[node name="Ponta" type="Sprite2D" parent="." unique_id=2084515191]
+modulate = Color(0.3764706, 0.46666667, 0.47058824, 1)
+position = Vector2(73, 1190)
+scale = Vector2(0.5257143, 0.5257143)
+texture = ExtResource("2_fefy8")
+offset = Vector2(0, -93)
+region_enabled = true
+region_rect = Rect2(940, 932, 175, 186)
+region_filter_clip_enabled = true
+
+[node name="Ponta2" type="Sprite2D" parent="." unique_id=255772640]
+modulate = Color(0.3764706, 0.46666667, 0.47058824, 1)
+position = Vector2(185, 1153)
+scale = Vector2(0.31428573, 0.31428573)
+texture = ExtResource("2_fefy8")
+offset = Vector2(0, -93)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(940, 932, 175, 186)
+region_filter_clip_enabled = true
+
+[node name="Ponta3" type="Sprite2D" parent="." unique_id=497380136]
+modulate = Color(0.3764706, 0.46666667, 0.47058824, 1)
+position = Vector2(297, 1220)
+scale = Vector2(0.69714284, 0.69714284)
+texture = ExtResource("2_fefy8")
+offset = Vector2(0, -93)
+region_enabled = true
+region_rect = Rect2(940, 932, 175, 186)
+region_filter_clip_enabled = true
+
+[node name="Ponta4" type="Sprite2D" parent="." unique_id=1610277710]
+modulate = Color(0.3764706, 0.46666667, 0.47058824, 1)
+position = Vector2(409, 1192)
+scale = Vector2(0.5371429, 0.5371429)
+texture = ExtResource("2_fefy8")
+offset = Vector2(0, -93)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(940, 932, 175, 186)
+region_filter_clip_enabled = true
+
+[node name="Ponta5" type="Sprite2D" parent="." unique_id=1034368846]
+modulate = Color(0.3764706, 0.46666667, 0.47058824, 1)
+position = Vector2(521, 1164)
+scale = Vector2(0.37714285, 0.37714285)
+texture = ExtResource("2_fefy8")
+offset = Vector2(0, -93)
+region_enabled = true
+region_rect = Rect2(940, 932, 175, 186)
+region_filter_clip_enabled = true
+
+[node name="Ponta6" type="Sprite2D" parent="." unique_id=1331779765]
+modulate = Color(0.3764706, 0.46666667, 0.47058824, 1)
+position = Vector2(633, 1210)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("2_fefy8")
+offset = Vector2(0, -93)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(940, 932, 175, 186)
+region_filter_clip_enabled = true
+
+[node name="Ponta7" type="Sprite2D" parent="." unique_id=2060175288]
+modulate = Color(0.3764706, 0.46666667, 0.47058824, 1)
+position = Vector2(745, 1172)
+scale = Vector2(0.42285714, 0.42285714)
+texture = ExtResource("2_fefy8")
+offset = Vector2(0, -93)
+region_enabled = true
+region_rect = Rect2(940, 932, 175, 186)
+region_filter_clip_enabled = true
+
+[node name="Cantoneira" type="Sprite2D" parent="." unique_id=680440708]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(763, 1210)
+scale = Vector2(0.5890411, 0.5890411)
+texture = ExtResource("2_fefy8")
+offset = Vector2(0, -104)
+region_enabled = true
+region_rect = Rect2(235, 522, 219, 208)
+region_filter_clip_enabled = true
+
+[node name="Piso00" type="TileMapLayer" parent="." unique_id=854780772]
+modulate = Color(0.5686275, 0.7294118, 0.73333335, 1)
+position = Vector2(30, 1077)
+scale = Vector2(0.5400815, 0.5400815)
+tile_map_data = PackedByteArray("AAAAAAAAAgAAAAAAAAABAAAAAQAAAAAAAAACAAAAAAAAAAAAAAADAAAAAwAAAAAAAAAEAAAAAgAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAwAAAAAAAAAHAAAAAAAAAAAAAAA=")
+tile_set = ExtResource("3_38ref")
+collision_enabled = false
+
+[node name="Piso01" type="TileMapLayer" parent="." unique_id=923419507]
+modulate = Color(0.83137256, 0.77254903, 0.6666667, 1)
+position = Vector2(879, 1064)
+scale = Vector2(0.45108697, 0.45108697)
+tile_map_data = PackedByteArray("AAAAAAAACAAAAAAAAAABAAAACwAAAAAAAAACAAAACAAAAAAAAAA=")
+tile_set = ExtResource("3_38ref")
+collision_enabled = false
+
+[node name="Suporte" type="Sprite2D" parent="." unique_id=1231705057]
+modulate = Color(0.67058825, 0.6, 0.5294118, 1)
+position = Vector2(926, 1169)
+scale = Vector2(0.42131978, 0.42131978)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -95)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1163, 487, 197, 190)
+region_filter_clip_enabled = true
+
+[node name="Suporte2" type="Sprite2D" parent="." unique_id=681495511]
+modulate = Color(0.67058825, 0.6, 0.5294118, 1)
+position = Vector2(1081, 1169)
+scale = Vector2(0.42131978, 0.42131978)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -95)
+region_enabled = true
+region_rect = Rect2(1163, 487, 197, 190)
+region_filter_clip_enabled = true
+
+[node name="Rebite" type="Sprite2D" parent="." unique_id=1093067629]
+modulate = Color(0.83137256, 0.77254903, 0.6666667, 1)
+position = Vector2(1003.5, 1100)
+scale = Vector2(0.45882353, 0.45882353)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(942, 85, 170, 76)
+region_filter_clip_enabled = true
+
+[node name="Grade" type="Sprite2D" parent="." unique_id=1844833286]
+modulate = Color(0.6, 0.62352943, 0.6, 1)
+position = Vector2(959, 1065)
+scale = Vector2(0.796875, 0.796875)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -133)
+region_enabled = true
+region_rect = Rect2(707, 9, 192, 266)
+region_filter_clip_enabled = true
+
+[node name="Piso03" type="TileMapLayer" parent="." unique_id=1619227468]
+modulate = Color(0.83137256, 0.77254903, 0.6666667, 1)
+position = Vector2(2325, 1060)
+scale = Vector2(0.45108697, 0.45108697)
+tile_map_data = PackedByteArray("AAAAAAAACAAAAAAAAAABAAAACwAAAAAAAAACAAAACAAAAAAAAAA=")
+tile_set = ExtResource("3_38ref")
+collision_enabled = false
+
+[node name="Suporte3" type="Sprite2D" parent="." unique_id=1380263710]
+modulate = Color(0.67058825, 0.6, 0.5294118, 1)
+position = Vector2(2372, 1165)
+scale = Vector2(0.42131978, 0.42131978)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -95)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1163, 487, 197, 190)
+region_filter_clip_enabled = true
+
+[node name="Suporte4" type="Sprite2D" parent="." unique_id=407158275]
+modulate = Color(0.67058825, 0.6, 0.5294118, 1)
+position = Vector2(2527, 1165)
+scale = Vector2(0.42131978, 0.42131978)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -95)
+region_enabled = true
+region_rect = Rect2(1163, 487, 197, 190)
+region_filter_clip_enabled = true
+
+[node name="Rebite2" type="Sprite2D" parent="." unique_id=2025465351]
+modulate = Color(0.83137256, 0.77254903, 0.6666667, 1)
+position = Vector2(2449.5, 1096)
+scale = Vector2(0.45882353, 0.45882353)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(942, 85, 170, 76)
+region_filter_clip_enabled = true
+
+[node name="Grade2" type="Sprite2D" parent="." unique_id=1503798550]
+modulate = Color(0.6, 0.62352943, 0.6, 1)
+position = Vector2(2496, 1061)
+scale = Vector2(0.796875, 0.796875)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -133)
+region_enabled = true
+region_rect = Rect2(707, 9, 192, 266)
+region_filter_clip_enabled = true
+
+[node name="Piso04" type="TileMapLayer" parent="." unique_id=1900204819]
+modulate = Color(0.5686275, 0.7294118, 0.73333335, 1)
+position = Vector2(2640, 1062)
+scale = Vector2(0.5054348, 0.5054348)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAABAAAAAAAAAAAAAAACAAAAAgAAAAAAAAA=")
+tile_set = ExtResource("3_38ref")
+collision_enabled = false
+
+[node name="Piso05" type="TileMapLayer" parent="." unique_id=750043160]
+modulate = Color(0.83137256, 0.77254903, 0.6666667, 1)
+position = Vector2(1059, 752)
+scale = Vector2(0.45108697, 0.45108697)
+tile_map_data = PackedByteArray("AAAAAAAACAAAAAAAAAABAAAACwAAAAAAAAACAAAACAAAAAAAAAA=")
+tile_set = ExtResource("3_38ref")
+collision_enabled = false
+
+[node name="Suporte5" type="Sprite2D" parent="." unique_id=966021441]
+modulate = Color(0.67058825, 0.6, 0.5294118, 1)
+position = Vector2(1106, 857)
+scale = Vector2(0.42131978, 0.42131978)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -95)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1163, 487, 197, 190)
+region_filter_clip_enabled = true
+
+[node name="Suporte6" type="Sprite2D" parent="." unique_id=1100995190]
+modulate = Color(0.67058825, 0.6, 0.5294118, 1)
+position = Vector2(1261, 857)
+scale = Vector2(0.42131978, 0.42131978)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -95)
+region_enabled = true
+region_rect = Rect2(1163, 487, 197, 190)
+region_filter_clip_enabled = true
+
+[node name="Rebite3" type="Sprite2D" parent="." unique_id=137809631]
+modulate = Color(0.83137256, 0.77254903, 0.6666667, 1)
+position = Vector2(1183.5, 788)
+scale = Vector2(0.45882353, 0.45882353)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(942, 85, 170, 76)
+region_filter_clip_enabled = true
+
+[node name="Grade3" type="Sprite2D" parent="." unique_id=1721981904]
+modulate = Color(0.6, 0.62352943, 0.6, 1)
+position = Vector2(1128, 753)
+scale = Vector2(0.796875, 0.796875)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -133)
+region_enabled = true
+region_rect = Rect2(707, 9, 192, 266)
+region_filter_clip_enabled = true
+
+[node name="Piso06" type="TileMapLayer" parent="." unique_id=1037589448]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(876, 459)
+scale = Vector2(0.45108697, 0.45108697)
+tile_map_data = PackedByteArray("AAAAAAAABAAAAAAAAAABAAAABQAAAAAAAAACAAAABAAAAAAAAAA=")
+tile_set = ExtResource("3_38ref")
+collision_enabled = false
+
+[node name="Suporte7" type="Sprite2D" parent="." unique_id=389912229]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(923, 564)
+scale = Vector2(0.53896105, 0.53896105)
+texture = ExtResource("6_vm0hg")
+offset = Vector2(0, -81.5)
+region_enabled = true
+region_rect = Rect2(272, 967, 154, 163)
+region_filter_clip_enabled = true
+
+[node name="Suporte8" type="Sprite2D" parent="." unique_id=397335599]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(1078, 564)
+scale = Vector2(0.53896105, 0.53896105)
+texture = ExtResource("6_vm0hg")
+offset = Vector2(0, -81.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(272, 967, 154, 163)
+region_filter_clip_enabled = true
+
+[node name="Grade4" type="Sprite2D" parent="." unique_id=1146438168]
+modulate = Color(0.6, 0.62352943, 0.6, 1)
+position = Vector2(952, 460)
+scale = Vector2(0.796875, 0.796875)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -133)
+region_enabled = true
+region_rect = Rect2(707, 9, 192, 266)
+region_filter_clip_enabled = true
+
+[node name="Piso07" type="TileMapLayer" parent="." unique_id=1926668464]
+modulate = Color(0.83137256, 0.77254903, 0.6666667, 1)
+position = Vector2(2157, 750)
+scale = Vector2(0.442029, 0.442029)
+tile_map_data = PackedByteArray("AAAAAAAACAAAAAAAAAABAAAACwAAAAAAAAACAAAACAAAAAAAAAA=")
+tile_set = ExtResource("3_38ref")
+collision_enabled = false
+
+[node name="Suporte9" type="Sprite2D" parent="." unique_id=1341991867]
+modulate = Color(0.67058825, 0.6, 0.5294118, 1)
+position = Vector2(2204, 855)
+scale = Vector2(0.42131978, 0.42131978)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -95)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1163, 487, 197, 190)
+region_filter_clip_enabled = true
+
+[node name="Suporte10" type="Sprite2D" parent="." unique_id=1822956461]
+modulate = Color(0.67058825, 0.6, 0.5294118, 1)
+position = Vector2(2354, 855)
+scale = Vector2(0.42131978, 0.42131978)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -95)
+region_enabled = true
+region_rect = Rect2(1163, 487, 197, 190)
+region_filter_clip_enabled = true
+
+[node name="Rebite4" type="Sprite2D" parent="." unique_id=334762382]
+modulate = Color(0.83137256, 0.77254903, 0.6666667, 1)
+position = Vector2(2279, 786)
+scale = Vector2(0.45882353, 0.45882353)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(942, 85, 170, 76)
+region_filter_clip_enabled = true
+
+[node name="Grade5" type="Sprite2D" parent="." unique_id=801135344]
+modulate = Color(0.6, 0.62352943, 0.6, 1)
+position = Vector2(2324, 751)
+scale = Vector2(0.796875, 0.796875)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -133)
+region_enabled = true
+region_rect = Rect2(707, 9, 192, 266)
+region_filter_clip_enabled = true
+
+[node name="Piso08" type="TileMapLayer" parent="." unique_id=891181771]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(2334, 458)
+scale = Vector2(0.4728261, 0.4728261)
+tile_map_data = PackedByteArray("AAAAAAAABAAAAAAAAAABAAAABQAAAAAAAAACAAAABAAAAAAAAAA=")
+tile_set = ExtResource("3_38ref")
+collision_enabled = false
+
+[node name="Suporte11" type="Sprite2D" parent="." unique_id=1933211131]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(2381, 563)
+scale = Vector2(0.53896105, 0.53896105)
+texture = ExtResource("6_vm0hg")
+offset = Vector2(0, -81.5)
+region_enabled = true
+region_rect = Rect2(272, 967, 154, 163)
+region_filter_clip_enabled = true
+
+[node name="Suporte12" type="Sprite2D" parent="." unique_id=1937765976]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(2548, 563)
+scale = Vector2(0.53896105, 0.53896105)
+texture = ExtResource("6_vm0hg")
+offset = Vector2(0, -81.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(272, 967, 154, 163)
+region_filter_clip_enabled = true
+
+[node name="Grade6" type="Sprite2D" parent="." unique_id=492136194]
+modulate = Color(0.6, 0.62352943, 0.6, 1)
+position = Vector2(2510, 459)
+scale = Vector2(0.796875, 0.796875)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -133)
+region_enabled = true
+region_rect = Rect2(707, 9, 192, 266)
+region_filter_clip_enabled = true
+
+[node name="Piso09" type="TileMapLayer" parent="." unique_id=951709224]
+modulate = Color(0.83137256, 0.77254903, 0.6666667, 1)
+position = Vector2(1050, 1376)
+scale = Vector2(0.4293478, 0.4293478)
+tile_map_data = PackedByteArray("AAAAAAAACAAAAAAAAAABAAAACwAAAAAAAAACAAAACAAAAAAAAAA=")
+tile_set = ExtResource("3_38ref")
+collision_enabled = false
+
+[node name="Suporte13" type="Sprite2D" parent="." unique_id=1221906187]
+modulate = Color(0.67058825, 0.6, 0.5294118, 1)
+position = Vector2(1097, 1481)
+scale = Vector2(0.42131978, 0.42131978)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -95)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1163, 487, 197, 190)
+region_filter_clip_enabled = true
+
+[node name="Suporte14" type="Sprite2D" parent="." unique_id=64773763]
+modulate = Color(0.67058825, 0.6, 0.5294118, 1)
+position = Vector2(1240, 1481)
+scale = Vector2(0.42131978, 0.42131978)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -95)
+region_enabled = true
+region_rect = Rect2(1163, 487, 197, 190)
+region_filter_clip_enabled = true
+
+[node name="Rebite5" type="Sprite2D" parent="." unique_id=1489468287]
+modulate = Color(0.83137256, 0.77254903, 0.6666667, 1)
+position = Vector2(1168.5, 1412)
+scale = Vector2(0.45882353, 0.45882353)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(942, 85, 170, 76)
+region_filter_clip_enabled = true
+
+[node name="Grade7" type="Sprite2D" parent="." unique_id=2054149175]
+modulate = Color(0.6, 0.62352943, 0.6, 1)
+position = Vector2(1122, 1377)
+scale = Vector2(0.796875, 0.796875)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -133)
+region_enabled = true
+region_rect = Rect2(707, 9, 192, 266)
+region_filter_clip_enabled = true
+
+[node name="Piso10" type="TileMapLayer" parent="." unique_id=1996408635]
+modulate = Color(0.83137256, 0.77254903, 0.6666667, 1)
+position = Vector2(2169, 1376)
+scale = Vector2(0.4347826, 0.4347826)
+tile_map_data = PackedByteArray("AAAAAAAACAAAAAAAAAABAAAACwAAAAAAAAACAAAACAAAAAAAAAA=")
+tile_set = ExtResource("3_38ref")
+collision_enabled = false
+
+[node name="Suporte15" type="Sprite2D" parent="." unique_id=1380971750]
+modulate = Color(0.67058825, 0.6, 0.5294118, 1)
+position = Vector2(2216, 1481)
+scale = Vector2(0.42131978, 0.42131978)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -95)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1163, 487, 197, 190)
+region_filter_clip_enabled = true
+
+[node name="Suporte16" type="Sprite2D" parent="." unique_id=1061823624]
+modulate = Color(0.67058825, 0.6, 0.5294118, 1)
+position = Vector2(2362, 1481)
+scale = Vector2(0.42131978, 0.42131978)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -95)
+region_enabled = true
+region_rect = Rect2(1163, 487, 197, 190)
+region_filter_clip_enabled = true
+
+[node name="Rebite6" type="Sprite2D" parent="." unique_id=1392363184]
+modulate = Color(0.83137256, 0.77254903, 0.6666667, 1)
+position = Vector2(2289, 1412)
+scale = Vector2(0.45882353, 0.45882353)
+texture = ExtResource("4_q3vld")
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(942, 85, 170, 76)
+region_filter_clip_enabled = true
+
+[node name="Grade8" type="Sprite2D" parent="." unique_id=1794783914]
+modulate = Color(0.6, 0.62352943, 0.6, 1)
+position = Vector2(2326, 1377)
+scale = Vector2(0.796875, 0.796875)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -133)
+region_enabled = true
+region_rect = Rect2(707, 9, 192, 266)
+region_filter_clip_enabled = true
+
+[node name="Piso11" type="TileMapLayer" parent="." unique_id=1022684937]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(1404, 1560)
+scale = Vector2(0.5543478, 0.5543478)
+tile_map_data = PackedByteArray("AAAAAAAABAAAAAAAAAABAAAABQAAAAAAAAACAAAABgAAAAAAAAADAAAABwAAAAAAAAAEAAAABQAAAAAAAAA=")
+tile_set = ExtResource("3_38ref")
+collision_enabled = false
+
+[node name="Suporte17" type="Sprite2D" parent="." unique_id=1744711599]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(1451, 1665)
+scale = Vector2(0.53896105, 0.53896105)
+texture = ExtResource("6_vm0hg")
+offset = Vector2(0, -81.5)
+region_enabled = true
+region_rect = Rect2(272, 967, 154, 163)
+region_filter_clip_enabled = true
+
+[node name="Suporte18" type="Sprite2D" parent="." unique_id=1781020099]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(1867, 1665)
+scale = Vector2(0.53896105, 0.53896105)
+texture = ExtResource("6_vm0hg")
+offset = Vector2(0, -81.5)
+flip_h = true
+region_enabled = true
+region_rect = Rect2(272, 967, 154, 163)
+region_filter_clip_enabled = true
+
+[node name="Entulho" type="Sprite2D" parent="." unique_id=409732530]
+modulate = Color(0.70980394, 0.6156863, 0.5019608, 1)
+position = Vector2(92, 1084)
+scale = Vector2(0.59907836, 0.59907836)
+texture = ExtResource("2_fefy8")
+offset = Vector2(0, -67.5)
+region_enabled = true
+region_rect = Rect2(8, 975, 217, 135)
+region_filter_clip_enabled = true
+
+[node name="Palha" type="Sprite2D" parent="." unique_id=194367755]
+modulate = Color(1, 0.77254903, 0.54901963, 1)
+position = Vector2(201, 1079)
+scale = Vector2(0.4439834, 0.4439834)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -49.5)
+region_enabled = true
+region_rect = Rect2(5, 1034, 241, 99)
+region_filter_clip_enabled = true
+
+[node name="Tigela" type="Sprite2D" parent="." unique_id=1605831883]
+modulate = Color(1, 0.77254903, 0.54901963, 1)
+position = Vector2(413, 1078)
+scale = Vector2(0.2925532, 0.2925532)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -43)
+region_enabled = true
+region_rect = Rect2(510, 1044, 188, 86)
+region_filter_clip_enabled = true
+
+[node name="Pedregulhos" type="Sprite2D" parent="." unique_id=1675132142]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(605, 1082)
+scale = Vector2(0.6136364, 0.6136364)
+texture = ExtResource("2_fefy8")
+offset = Vector2(0, -47)
+region_enabled = true
+region_rect = Rect2(464, 1016, 220, 94)
+region_filter_clip_enabled = true
+
+[node name="Saida" type="Sprite2D" parent="." unique_id=1768295734]
+modulate = Color(0.5686275, 0.7019608, 0.72156864, 1)
+position = Vector2(731, 1079)
+scale = Vector2(0.76649743, 0.76649743)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -135)
+region_enabled = true
+region_rect = Rect2(936, 8, 197, 270)
+region_filter_clip_enabled = true
+
+[node name="PortaLeste" type="Sprite2D" parent="." unique_id=1605979658]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(2837, 1063)
+scale = Vector2(0.6934673, 0.6934673)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -134.5)
+region_enabled = true
+region_rect = Rect2(1165, 8, 199, 269)
+region_filter_clip_enabled = true
+
+[node name="PortalSuperior" type="Sprite2D" parent="." unique_id=1680708048]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(1655, 248)
+scale = Vector2(1.173913, 1.173913)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -112.5)
+region_enabled = true
+region_rect = Rect2(10, 289, 230, 225)
+region_filter_clip_enabled = true
+
+[node name="Lanterna" type="Sprite2D" parent="." unique_id=2109938943]
+modulate = Color(0.6509804, 0.972549, 1, 1)
+z_index = 1
+position = Vector2(661, 904)
+scale = Vector2(0.46902654, 0.46902654)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -83.5)
+region_enabled = true
+region_rect = Rect2(1202, 973, 113, 167)
+region_filter_clip_enabled = true
+
+[node name="Banco" type="Sprite2D" parent="." unique_id=1020063947]
+modulate = Color(0.5921569, 0.70980394, 0.7176471, 1)
+position = Vector2(1475, 1561)
+scale = Vector2(0.46086955, 0.46086955)
+texture = ExtResource("5_rk45d")
+offset = Vector2(0, -54.5)
+region_enabled = true
+region_rect = Rect2(256, 1016, 230, 109)
+region_filter_clip_enabled = true

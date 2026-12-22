@@ -6,6 +6,7 @@ const HUD = preload("painel.gd")
 const GUARDA = preload("res://Cenas/Atores/Guarda.tscn")
 const SAVE := "user://umbraterra_v3.cfg"
 @onready var lyra := $Lyra
+@export var testar_fosso := false
 var sala := 0
 var local: Node2D
 var camera := Camera2D.new()
@@ -56,7 +57,7 @@ func _ready() -> void:
 	lyra.impacto.connect(faisca)
 	lyra.morreu.connect(func(): get_tree().paused = true)
 	var cfg := ConfigFile.new()
-	if cfg.load(SAVE)==OK:
+	if not testar_fosso and cfg.load(SAVE)==OK:
 		flags = cfg.get_value("prisao","itens",{})
 		retorno = clampi(cfg.get_value("prisao","area",0),0,2)
 		ponto = cfg.get_value("prisao","ponto",ponto)
@@ -65,6 +66,8 @@ func _ready() -> void:
 func salvar(pos: Vector2) -> void:
 	ponto = pos
 	retorno = sala
+	if testar_fosso:
+		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("prisao","itens",flags)
 	cfg.set_value("prisao","area",sala)
@@ -259,7 +262,11 @@ func subir(baixo: bool) -> void:
 	t.tween_property(cabine,"position:y",243.0,2.6)
 	t.parallel().tween_property(lyra,"position:y",243.0,2.6)
 	await t.finished
-	entrar(1,Vector2(322,1708))
+	if testar_fosso:
+		entrar(0,PL.INICIO)
+		informar("Fim do percurso  •  Você voltou à cela para comparar")
+	else:
+		entrar(1,Vector2(322,1708))
 
 func usar() -> void:
 	sons.tocar("sino",0.85 if sala==0 else 1.0)

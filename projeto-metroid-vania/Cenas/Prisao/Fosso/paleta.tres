@@ -1,0 +1,92 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/terrain_blue.png" id="1_xdpe8"]
+[ext_resource type="Texture2D" path="res://assets/atlas/wooden_structures.png" id="2_e0ksk"]
+[ext_resource type="Texture2D" path="res://assets/atlas/drow_architecture.png" id="3_4e3qe"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xdd7m"]
+texture = ExtResource("1_xdpe8")
+margins = Vector2i(260, 103)
+texture_region_size = Vector2i(184, 80)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eywtg"]
+texture = ExtResource("1_xdpe8")
+margins = Vector2i(712, 103)
+texture_region_size = Vector2i(184, 80)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0ukis"]
+texture = ExtResource("2_e0ksk")
+margins = Vector2i(940, 76)
+texture_region_size = Vector2i(184, 80)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qj7hv"]
+texture = ExtResource("2_e0ksk")
+margins = Vector2i(1160, 76)
+texture_region_size = Vector2i(184, 80)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_150c5"]
+texture = ExtResource("1_xdpe8")
+margins = Vector2i(940, 103)
+texture_region_size = Vector2i(184, 80)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1rc1a"]
+texture = ExtResource("1_xdpe8")
+margins = Vector2i(1160, 103)
+texture_region_size = Vector2i(184, 80)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n0j7x"]
+texture = ExtResource("3_4e3qe")
+margins = Vector2i(260, 103)
+texture_region_size = Vector2i(184, 80)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lr5ce"]
+texture = ExtResource("3_4e3qe")
+margins = Vector2i(712, 103)
+texture_region_size = Vector2i(184, 80)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l5clg"]
+texture = ExtResource("3_4e3qe")
+margins = Vector2i(940, 103)
+texture_region_size = Vector2i(184, 80)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3iwd7"]
+texture = ExtResource("3_4e3qe")
+margins = Vector2i(1160, 103)
+texture_region_size = Vector2i(184, 80)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_g02qg"]
+texture = ExtResource("2_e0ksk")
+margins = Vector2i(260, 76)
+texture_region_size = Vector2i(184, 80)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7lna0"]
+texture = ExtResource("2_e0ksk")
+margins = Vector2i(712, 76)
+texture_region_size = Vector2i(184, 80)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(184, 80)
+sources/0 = SubResource("TileSetAtlasSource_xdd7m")
+sources/4 = SubResource("TileSetAtlasSource_n0j7x")
+sources/8 = SubResource("TileSetAtlasSource_g02qg")
+sources/1 = SubResource("TileSetAtlasSource_eywtg")
+sources/5 = SubResource("TileSetAtlasSource_lr5ce")
+sources/9 = SubResource("TileSetAtlasSource_7lna0")
+sources/2 = SubResource("TileSetAtlasSource_150c5")
+sources/6 = SubResource("TileSetAtlasSource_l5clg")
+sources/10 = SubResource("TileSetAtlasSource_0ukis")
+sources/3 = SubResource("TileSetAtlasSource_1rc1a")
+sources/7 = SubResource("TileSetAtlasSource_3iwd7")
+sources/11 = SubResource("TileSetAtlasSource_qj7hv")

@@ -63,7 +63,10 @@ func _draw() -> void:
 		for d in [-1,1]:
 			draw_line(Vector2(576+9*d,76),Vector2(576+108*d,76),tinta)
 		draw_circle(Vector2(576,76),3,tinta)
-	frase("M   Mapa     /     P   Pausa",1015,39,16)
+	if s == 0:
+		frase("T   "+("Ver esboço" if jogo.local.revestimento.visible else "Ver tiles")+"     /     M   Mapa     /     P   Pausa",943,39,16)
+	else:
+		frase("M   Mapa     /     P   Pausa",1015,39,16)
 	if not jogo.viajando:
 		for chave in jogo.local_itens:
 			var ponto: Vector2 = jogo.get_canvas_transform() * (jogo.local_itens[chave] - Vector2(0,104))

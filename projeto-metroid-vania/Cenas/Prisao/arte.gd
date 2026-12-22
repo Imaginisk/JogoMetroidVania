@@ -6,7 +6,14 @@ const ELEV = preload("res://assets/props/elevator.png")
 const POSTO = preload("res://assets/props/guard_post.png")
 const FERRO = preload("res://assets/atlas/drow_prison.png")
 const FUNDOS = [preload("res://assets/abismo/fosso.png"), preload("res://assets/abismo/galerias.png"), preload("res://assets/abismo/quartos.png")]
+const PISOS_FOSSO = preload("Fosso/revestimento.tscn")
 var sala := 0
+var revestimento: Node2D
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if revestimento and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_T:
+		revestimento.visible = not revestimento.visible
+		queue_redraw()
 
 func _ready() -> void:
 	var fundo := Sprite2D.new()
@@ -16,6 +23,9 @@ func _ready() -> void:
 	fundo.z_index = -5
 	fundo.centered = false
 	add_child(fundo)
+	if sala == 0:
+		revestimento = PISOS_FOSSO.instantiate()
+		add_child(revestimento)
 	var po := CPUParticles2D.new()
 	po.position = Vector2(PL.TAM[sala])*0.5
 	po.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
@@ -36,6 +46,8 @@ func _draw() -> void:
 			var x: float = PL.CABINE.x + lado*98
 			for y in range(0,PL.TAM[0].y,66):
 				draw_texture_rect_region(ELEV,Rect2(x-7,y,14,67),Rect2(143,420,67,247),Color("908887"))
+		if revestimento.visible:
+			return
 		for r in PL.APOIOS:
 			draw_texture_rect_region(ELEV,Rect2(r[0],r[1]-4,r[2],22),Rect2(1342,293,242,79),Color("a0998b"))
 
